@@ -159,20 +159,25 @@ function drawIncline(deg, slides){
   var g = c.getContext('2d'), W = 840, H = 320;
   g.clearRect(0, 0, W, H);
   var t = deg * Math.PI / 180;
-  var x0 = 80, y0 = 270, len = 620;
-  var x1 = x0 + len, y1 = y0;
-  var x2 = x0 + len * Math.cos(t), y2 = y0 - len * Math.sin(t);
-  g.strokeStyle = '#4da3ff'; g.lineWidth = 2;
-  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineTo(x2, y2); g.closePath(); g.stroke();
+  var x0 = 90, y0 = 280, h = 200;
+  var bw = Math.min(640, h / Math.tan(t));
+  var apexX = x0 + bw, apexY = y0 - h;
   g.fillStyle = '#2a2f3d';
-  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineTo(x2, y2); g.closePath(); g.fill();
-  var bx = x0 + (len - 60) * Math.cos(t), by = y0 - (len - 60) * Math.sin(t);
-  g.save(); g.translate(bx, by); g.rotate(-t);
-  g.fillStyle = '#e8eaf0'; g.fillRect(-16, -26, 34, 24);
-  g.restore();
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(apexX, y0); g.lineTo(apexX, apexY); g.closePath(); g.fill();
+  g.strokeStyle = '#4da3ff'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(apexX, y0); g.lineTo(apexX, apexY); g.closePath(); g.stroke();
+  g.strokeStyle = '#9aa3b5'; g.lineWidth = 1;
+  g.beginPath(); g.arc(x0, y0, 70, -t, 0); g.stroke();
   g.fillStyle = '#9aa3b5'; g.font = '14px system-ui';
-  g.fillText(deg + ' degrees', x0 + 60, y0 - 10);
-  g.fillText(slides ? 'slides down' : 'holds still', bx + 30, by - 30);
+  g.fillText(deg + ' degrees', x0 + 76, y0 - 8);
+  var fx = 0.55, px = x0 + bw * fx, py = y0 - h * fx;
+  g.save(); g.translate(px, py); g.rotate(-t);
+  g.fillStyle = '#e8eaf0'; g.fillRect(-16, -24, 32, 22);
+  g.restore();
+  g.fillStyle = slides ? '#4ade80' : '#fbbf24';
+  g.fillText(slides ? 'slides down the slope' : 'holds still on the slope', px + 26, py - 34);
+  g.strokeStyle = '#4da3ff'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(px + 10, py - 6); g.lineTo(px + 60, py + 30); g.stroke();
 }
 $('btnFlat').onclick(); $('btnIncline').onclick(); $('btnAtwood').onclick(); $('btnPull').onclick();
 
