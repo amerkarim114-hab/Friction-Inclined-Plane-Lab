@@ -3,7 +3,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.FricLib = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  var G = 9.81;
+  var G = 9.8;
   function fin(x) { return typeof x === 'number' && isFinite(x); }
 
   // 1. Block on a flat surface, pushed by a horizontal force F.
